@@ -5,19 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Membros da Equipe - ISAT pt-br</title>
     <link rel="shortcut icon" href="assets/favicon.png" type="image/png">
-    <link rel="stylesheet" href="./style.css?v=1.7">
+    <link rel="stylesheet" href="./style.css?v=1.8">
     <style>
-        .team-section {
-            width: 100%;
-            max-width: 850px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 30px;
-        }
-
-        /* CONTAINER DA IMAGEM DOS PERSONAGENS */
         .character-sprites-container {
             display: flex;
             justify-content: center;
@@ -25,15 +14,13 @@
             width: 100%;
         }
 
-        /* Renderiza a imagem inteira com pixel art nítida */
         .team-banner-sprites {
-            max-width: 460px; /* Ajuste esse valor para aumentar ou diminuir a fileira na tela */
+            max-width: 460px;
             width: 100%;
             height: auto;
             image-rendering: pixelated;
         }
 
-        /* Estrutura do Painel de Membros (Carrossel) */
         .carousel-container {
             width: 100%;
             max-width: 550px;
@@ -46,7 +33,6 @@
             position: relative;
         }
 
-        /* Setas de navegação */
         .carousel-arrow {
             background: none;
             border: none;
@@ -63,7 +49,6 @@
             transform: scale(1.2);
         }
 
-        /* Card do Membro Ativo */
         .member-card {
             display: flex;
             flex-direction: column;
@@ -73,7 +58,7 @@
         }
 
         .member-avatar {
-            width: 16opx;
+            width: 160px;
             height: 160px;
             border: 3px solid #ffffff;
             object-fit: cover;
@@ -99,17 +84,6 @@
             color: #a3a3a3;
             letter-spacing: 1px;
         }
-
-        .back-footer {
-            margin-top: 40px;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-        }
-
-        .no-glow {
-            text-shadow: none !important;
-        }
     </style>
 </head>
 <body>
@@ -122,7 +96,7 @@
     </div>
 
     <main class="main-container fade-in-up no-glow">
-        
+
         <h2 class="section-title no-glow">SOBRE A EQUIPE</h2>
 
         <article class="game-description no-glow" style="max-width: 780px;">
@@ -138,16 +112,16 @@
         <h2 class="game-title no-glow" style="font-size: 1.4rem; margin-bottom: 10px;">EQUIPE</h2>
 
         <div class="carousel-container">
-            <button class="carousel-arrow" id="prev-btn">←</button>
-            
+            <button class="carousel-arrow" id="prev-btn" aria-label="Membro anterior">←</button>
+
             <div class="member-card">
-                <img src="assets/felyzito-avatar.png" alt="Felyzito" class="member-avatar">
+                <img src="assets/1-avatar.png" alt="Felyzito" class="member-avatar">
                 <div class="member-name">Felyzito</div>
                 <div class="member-role">Tradutor</div>
                 <div class="member-status">Ativo</div>
             </div>
 
-            <button class="carousel-arrow" id="next-btn">→</button>
+            <button class="carousel-arrow" id="next-btn" aria-label="Próximo membro">→</button>
         </div>
 
         <div class="back-footer">
@@ -157,73 +131,96 @@
     </main>
 
     <script>
-        // Lista para gerenciar seus membros
         const membros = [
-            { 
-                name: "Felyzito", 
-                role: "Tradutor", 
-                status: "Ativo", 
-                avatar: "assets/1-avatar.png" 
+            {
+                name: "Felyzito",
+                role: "Dono",
+                status: "Ativo",
+                avatar: "assets/1-avatar.png"
             },
-            { 
-                name: "Starmiu", 
-                role: "Tradutora/Revisora", 
-                status: "Ativa", 
-                avatar: "assets/2-avatar.png" 
+            {
+                name: "Starmiu",
+                role: "Tradutora/Revisora",
+                status: "Ativa",
+                avatar: "assets/2-avatar.png"
             },
-            { 
-                name: "Crepioka", 
-                role: "Adm/Mod", 
-                status: "Ativo", 
-                avatar: "assets/3-avatar.png" 
+            {
+                name: "Crepioka",
+                role: "Adm/Coordenador da staff",
+                status: "Ativo",
+                avatar: "assets/3-avatar.png"
             },
-            { 
-                name: "a luna", 
-                role: "Programadora", 
-                status: "Recesso", 
-                avatar: "assets/4-avatar.png" 
+            {
+                name: "a luna",
+                role: "Mentora/Ajudante",
+                status: "Lembrado eternamente",
+                avatar: "assets/4-avatar.png"
             },
-            { 
-                name: "Nervous charlotte", 
-                role: "Adm", 
-                status: "Ativa", 
-                avatar: "assets/5-avatar.png" 
+            {
+                name: "Nervous charlotte",
+                role: "Adm",
+                status: "Ativa",
+                avatar: "assets/5-avatar.png"
             },
-            { 
-                name: "RandomPerson", 
-                role: "Tradutor/videomaker", 
-                status: "Ativo", 
-                avatar: "assets/6-avatar.png" 
+            {
+                name: "RandomPerson",
+                role: "Tradutor/Programador/Coordenador da tradução",
+                status: "Ativo",
+                avatar: "assets/6-avatar.png"
             },
-            { 
-                name: "Tales", 
-                role: "Ajudante", 
-                status: "Ativo", 
-                avatar: "assets/7-avatar.png" 
+            {
+                name: "Tales",
+                role: "Mentor/Ajudante",
+                status: "Lembrado eternamente",
+                avatar: "assets/7-avatar.png"
             },
-            { 
-                name: "The Butler", 
-                role: "Ajudante", 
-                status: "Ativo", 
-                avatar: "assets/8-avatar.png" 
+            {
+                name: "The Butler",
+                role: "Mentor/Ajudante",
+                status: "Lembrado eternamente",
+                avatar: "assets/8-avatar.png"
             },
-            { 
-                name: "Victorbahia000", 
-                role: "Mod", 
-                status: "Ativo", 
-                avatar: "assets/11-avatar.png" 
+            {
+                name: "Victorbahia000",
+                role: "Mod",
+                status: "Ativo",
+                avatar: "assets/11-avatar.png"
             },
-            { 
-                name: "GhostyThatOne", 
-                role: "Tradutor/revisor", 
-                status: "Ativo", 
-                avatar: "assets/10-avatar.png" 
+            {
+                name: "GhostyThatOne",
+                role: "Tradutor/revisor/player tester",
+                status: "Ativo",
+                avatar: "assets/16-avatar.png"
             },
-            { 
-                name: "MayMega", 
-                role: "Revisora", 
-                status: "Ativa", 
-                avatar: "assets/9-avatar.png"              
+            {
+                name: "MayMega",
+                role: "Revisora",
+                status: "Em recesso",
+                avatar: "assets/9-avatar.png"
+            },
+            {
+                name: "Sete Um",
+                role: "videomaker",
+                status: "Ativo",
+                avatar: "assets/15-avatar.png"
+            },
+            {
+                name: "Nico",
+                role: "Tradutor",
+                status: "Ativo",
+                avatar: "assets/12-avatar.png"
+            },
+            {
+                name: "hyde",
+                role: "Tradutor",
+                status: "Ativo",
+                avatar: "assets/13-avatar.png"
+            },
+            {
+                name: "Loopmom",
+                role: "Tradutor",
+                status: "Ativo",
+                avatar: "assets/14-avatar.png"
             }
         ];
 
@@ -246,26 +243,16 @@
         }
 
         prevBtn.addEventListener("click", () => {
-            indiceAtual--;
-            if (indiceAtual < 0) {
-                indiceAtual = membros.length - 1;
-            }
+            indiceAtual = (indiceAtual - 1 + membros.length) % membros.length;
             atualizarMembro(indiceAtual);
         });
 
         nextBtn.addEventListener("click", () => {
-            indiceAtual++;
-            if (indiceAtual >= membros.length) {
-                indiceAtual = 0;
-            }
+            indiceAtual = (indiceAtual + 1) % membros.length;
             atualizarMembro(indiceAtual);
         });
 
-        document.addEventListener("DOMContentLoaded", () => {
-            if (membros.length > 0) {
-                atualizarMembro(indiceAtual);
-            }
-        });
+        atualizarMembro(indiceAtual);
     </script>
 </body>
 </html>

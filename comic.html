@@ -1,279 +1,201 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEB COMIC - ISAT PT-BR</title>
+    <link rel="shortcut icon" href="assets/favicon.png" type="image/png">
+    <link rel="stylesheet" href="./style.css?v=1.8">
+    <style>
+        .comic-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+            margin-top: 40px;
+        }
 
-<title>WEB COMIC - ISAT PT-BR</title>
+        .comic-card {
+            width: 280px;
+            border: 3px solid rgba(0, 0, 0, 0.345);
+            background: rgba(0, 0, 0, 0.65);
+            overflow: hidden;
+            transition: .2s;
+        }
 
-<link rel="shortcut icon" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css">
+        .comic-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 20px #ffffff;
+        }
 
-<style>
+        .comic-card img {
+            width: 100%;
+            display: block;
+        }
 
-.comic-grid{
+        .comic-info {
+            padding: 20px;
+            margin: 20px auto 0 auto;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
 
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:35px;
+        .reader {
+            margin-top: 60px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
 
-margin-top:40px;
+        .reader img {
+            width: 100%;
+            max-width: 800px;
+            border: 3px solid #ffffff;
+        }
 
-}
-
-.comic-card{
-
-width:280px;
-
-border:3px solid rgba(0, 0, 0, 0.345);
-
-background:rgba(0,0,0,.65);
-
-overflow:hidden;
-
-transition:.2s;
-
-}
-
-.comic-card:hover{
-
-transform:translateY(-6px);
-
-box-shadow:0 0 20px white;
-
-}
-
-.comic-card img{
-
-width:100%;
-
-display:block;
-
-}
-
-.comic-info{
-
-padding:20px;
-
-margin:20px auto 0 auto;
-
-text-align:center;
-
-display:flex;
-flex-direction:column;
-align-items:center;
-
-}
-
-.comic-info h3{
-
-margin-bottom:10px;
-
-}
-
-.reader{
-
-margin-top:60px;
-
-display:none;
-
-flex-direction:column;
-
-align-items:center;
-
-gap:20px;
-
-}
-
-.reader img{
-
-width:100%;
-max-width:800px;
-
-border:3px solid white;
-
-}
-
-.reader-controls{
-
-display:flex;
-
-gap:20px;
-
-}
-
-</style>
-
+        .reader-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+    </style>
 </head>
-
 <body>
 
-<div class="fundo-estatico"></div>
-<div class="overlay-animated"></div>
+    <div class="fundo-estatico"></div>
+    <div class="overlay-animated"></div>
 
-<div class="top-left-icon">
-<a href="index.html">
-<img src="assets/favicon.png">
-</a>
-</div>
+    <div class="top-left-icon">
+        <a href="index.html"><img src="assets/favicon.png" alt="Voltar para o Início"></a>
+    </div>
 
-<main class="main-container fade-in-up">
+    <main class="main-container fade-in-up">
 
-<h1 class="section-title">QUADRINHOS</h1>
+        <h1 class="section-title">QUADRINHOS</h1>
 
-<p class="game-description">
-Traduções das comics de start again a prologue 
-</p>
+        <p class="game-description">
+            Traduções das comics de Start Again a Prologue.
+        </p>
 
-<div class="comic-grid">
+        <div class="comic-grid">
 
-<!-- CAPÍTULO 1 -->
-<div class="comic-card">
+            <div class="comic-card">
+                <img src="assets/capa.png" alt="Capa do capítulo 1">
+                <div class="comic-info">
+                    <h3>CAP 1</h3>
+                    <p>5 páginas</p>
+                    <button class="btn" onclick="abrirComic('cap1')">LER</button>
+                </div>
+            </div>
 
-<img src="assets/capa.png">
+            <div class="comic-card">
+                <img src="assets/capa2.png" alt="Capa do capítulo 2">
+                <div class="comic-info">
+                    <h3>CAP 2</h3>
+                    <p>7 páginas</p>
+                    <button class="btn" onclick="abrirComic('cap2')">LER</button>
+                </div>
+            </div>
 
-<div class="comic-info">
+            <div class="comic-card">
+                <img src="assets/capa3.png" alt="Capa do capítulo 3">
+                <div class="comic-info">
+                    <h3>CAP 3</h3>
+                    <p>7 páginas</p>
+                    <button class="btn" onclick="abrirComic('cap3')">LER</button>
+                </div>
+            </div>
 
-<h3>CAP 1</h3>
+        </div>
 
-<p>5 páginas</p>
+        <div class="reader" id="reader">
+            <img id="comicImage" alt="Página do quadrinho">
+            <div class="reader-controls">
+                <button class="btn" onclick="anterior()">◀ ANTERIOR</button>
+                <button class="btn" onclick="proxima()">PRÓXIMA ▶</button>
+            </div>
+        </div>
 
-<br>
+        <div class="back-footer">
+            <a href="index.html" class="btn">VOLTAR</a>
+        </div>
 
-<button class="btn" onclick="abrirComic('cap1')">LER</button>
+    </main>
 
-</div>
+    <script>
+        const capitulos = {
+            cap1: [
+                "assets/fanarts/1pg1.png",
+                "assets/fanarts/1pg2.png",
+                "assets/fanarts/1pg3.png",
+                "assets/fanarts/1pg4.png",
+                "assets/fanarts/1pg5.png"
+            ],
+            cap2: [
+                "assets/fanarts/2pg1.png",
+                "assets/fanarts/2pg2.png",
+                "assets/fanarts/2pg3.png",
+                "assets/fanarts/2pg4.png",
+                "assets/fanarts/2pg5.png",
+                "assets/fanarts/2pg6.webp",
+                "assets/fanarts/2pg7.webp"
+            ],
+            cap3: [
+                "assets/fanarts/3pg1.png",
+                "assets/fanarts/3pg2.png",
+                "assets/fanarts/3pg3.png",
+                "assets/fanarts/3pg4.png",
+                "assets/fanarts/3pg5.png",
+                "assets/fanarts/3pg6.png",
+                "assets/fanarts/3pg7.png"
+            ]
+        };
 
-</div>
+        let paginasAtuais = [];
+        let paginaAtual = 0;
 
-<!-- CAPÍTULO 2 -->
-<div class="comic-card">
+        function abrirComic(capId) {
+            paginasAtuais = capitulos[capId];
+            paginaAtual = 0;
+            document.getElementById("reader").style.display = "flex";
+            mostrarPagina();
 
-<img src="assets/capa2.png">
+            window.scrollTo({
+                top: document.getElementById("reader").offsetTop,
+                behavior: "smooth"
+            });
+        }
 
-<div class="comic-info">
+        function mostrarPagina() {
+            document.getElementById("comicImage").src = paginasAtuais[paginaAtual];
+        }
 
-<h3>CAP 2</h3>
+        function proxima() {
+            if (paginaAtual < paginasAtuais.length - 1) {
+                paginaAtual++;
+                mostrarPagina();
+            }
+        }
 
-<p>7 páginas</p>
+        function anterior() {
+            if (paginaAtual > 0) {
+                paginaAtual--;
+                mostrarPagina();
+            }
+        }
 
-<br>
-
-<button class="btn" onclick="abrirComic('cap2')">LER</button>
-
-</div>
-
-</div>
-
-<!-- CAPÍTULO 3 -->
-<div class="comic-card">
-
-<img src="assets/capa3.png">
-
-<div class="comic-info">
-
-<h3>CAP 3</h3>
-
-<p>7 páginas</p>
-
-<br>
-
-<button class="btn" onclick="abrirComic('cap3')">LER</button>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="reader" id="reader">
-
-<img id="comicImage">
-
-<div class="reader-controls">
-
-<button class="btn" onclick="anterior()">◀ ANTERIOR</button>
-
-<button class="btn" onclick="proxima()">PRÓXIMA ▶</button>
-
-</div>
-
-</div>
-
-</main>
-
-<script>
-
-const capitulos = {
-    cap1: [
-        "assets/fanarts/1pg1.png",
-        "assets/fanarts/1pg2.png",
-        "assets/fanarts/1pg3.png",
-        "assets/fanarts/1pg4.png",
-        "assets/fanarts/1pg5.png"
-    ],
-    cap2: [
-        "assets/fanarts/2pg1.png",
-        "assets/fanarts/2pg2.png",
-        "assets/fanarts/2pg3.png",
-        "assets/fanarts/2pg4.png",
-        "assets/fanarts/2pg5.png",
-        "assets/fanarts/2pg6.webp",
-        "assets/fanarts/2pg7.webp"
-    ],
-    cap3: [
-        "assets/fanarts/3pg1.png",
-        "assets/fanarts/3pg2.png",
-        "assets/fanarts/3pg3.png",
-        "assets/fanarts/3pg4.png",
-        "assets/fanarts/3pg5.png",
-        "assets/fanarts/3pg6.png",
-        "assets/fanarts/3pg7.png"
-    ]
-};
-
-let paginasAtuais = [];
-let paginaAtual = 0;
-
-function abrirComic(capId){
-    paginasAtuais = capitulos[capId];
-    document.getElementById("reader").style.display = "flex";
-    paginaAtual = 0;
-    mostrarPagina();
-
-    window.scrollTo({
-        top: document.getElementById("reader").offsetTop,
-        behavior: "smooth"
-    });
-}
-
-function mostrarPagina(){
-    document.getElementById("comicImage").src = paginasAtuais[paginaAtual];
-}
-
-function proxima(){
-    if(paginaAtual < paginasAtuais.length - 1){
-        paginaAtual++;
-        mostrarPagina();
-    }
-}
-
-function anterior(){
-    if(paginaAtual > 0){
-        paginaAtual--;
-        mostrarPagina();
-    }
-}
-
-document.addEventListener("keydown",(e)=>{
-    if(document.getElementById("reader").style.display === "flex"){
-        if(e.key == "ArrowRight") proxima();
-        if(e.key == "ArrowLeft") anterior();
-    }
-});
-
-</script>
+        document.addEventListener("keydown", (e) => {
+            if (document.getElementById("reader").style.display === "flex") {
+                if (e.key === "ArrowRight") proxima();
+                if (e.key === "ArrowLeft") anterior();
+            }
+        });
+    </script>
 
 </body>
 </html>

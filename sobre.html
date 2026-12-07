@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sobre o Projeto - ISAT pt-br</title>
     <link rel="shortcut icon" href="assets/favicon.png" type="image/png">
-    <link rel="stylesheet" href="./style.css?v=1.7">
+    <link rel="stylesheet" href="./style.css?v=1.8">
     <style>
-        /* Estilização da Linha do Tempo baseada no seu print original */
         .timeline-wrapper {
             position: relative;
             width: 100%;
@@ -16,7 +15,6 @@
             padding: 20px 0;
         }
 
-        /* ANIMAÇÃO DA BARRA HORIZONTAL: Cresce da esquerda para a direita */
         .timeline-bar {
             position: absolute;
             top: 25px;
@@ -24,7 +22,7 @@
             height: 4px;
             background-color: #ffffff;
             z-index: 1;
-            width: 0%; /* Começa zerada para a animação */
+            width: 0%;
             animation: expandirLinha 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
             animation-delay: 0.2s;
         }
@@ -37,7 +35,6 @@
             width: 100%;
         }
 
-        /* ANIMAÇÃO DOS ITENS: Efeito pop controlado */
         .timeline-item {
             display: flex;
             flex-direction: column;
@@ -49,7 +46,6 @@
             animation: aparecerNo 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.15) forwards;
         }
 
-        /* Atrasos em cascata sincronizados com o crescimento da barra */
         .node-1 { animation-delay: 0.4s; }
         .node-2 { animation-delay: 0.6s; }
         .node-3 { animation-delay: 0.8s; }
@@ -79,7 +75,6 @@
             letter-spacing: 0.5px;
         }
 
-        /* Container do Trailer do YouTube */
         .trailer-box {
             width: 100%;
             max-width: 520px;
@@ -96,18 +91,6 @@
             border: none;
         }
 
-        .back-footer {
-            margin-top: 50px;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-        }
-
-        .no-glow {
-            text-shadow: none !important;
-        }
-
-        /* ==================== KEYFRAMES ==================== */
         @keyframes expandirLinha {
             from { width: 0%; }
             to { width: 100%; }
@@ -135,7 +118,7 @@
     </div>
 
     <main class="main-container fade-in-up no-glow">
-        
+
         <h2 class="section-title no-glow">SOBRE O PROJETO</h2>
 
         <article class="game-description no-glow" style="margin-bottom: 40px;">
@@ -149,7 +132,7 @@
         <div class="timeline-wrapper">
             <div class="timeline-bar"></div>
             <div class="timeline-events">
-                
+
                 <div class="timeline-item node-1">
                     <div class="timeline-dot"></div>
                     <div class="timeline-year">2023</div>
@@ -171,7 +154,7 @@
                 <div class="timeline-item node-4">
                     <div class="timeline-dot"></div>
                     <div class="timeline-year">2025/09</div>
-                    <p class="timeline-text">Sugirmento oculto oficial do servidor no Discord.</p>
+                    <p class="timeline-text">Surgimento oculto oficial do servidor no Discord.</p>
                 </div>
 
                 <div class="timeline-item node-5">
@@ -184,20 +167,18 @@
         </div>
 
         <h2 class="game-title no-glow" style="font-size: 1.4rem;">TRAILER</h2>
-        
 
-<div class="trailer-box">
-    <iframe
-        src="https://www.youtube.com/embed/UIWsNgFx-GM"
-        title="In Stars And Time PT-BR - Gameplay Trailer"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen>
-    </iframe>
-</div>
+        <div class="trailer-box">
+            <iframe
+                src="https://www.youtube.com/embed/UIWsNgFx-GM"
+                title="In Stars And Time PT-BR - Gameplay Trailer"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
         </div>
 
-        <div class="back-footer">
+        <div class="back-footer" style="margin-top: 50px;">
             <a href="index.html" class="btn">VOLTAR</a>
         </div>
 

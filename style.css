@@ -1,4 +1,3 @@
-/* Importação e Configuração da Fonte VCR */
 @font-face {
     font-family: 'VCR OSD Mono';
     src: url('assets/vcr.ttf') format('truetype');
@@ -6,14 +5,12 @@
     font-style: normal;
 }
 
-/* Reset de Estilos Básicos */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Scroll Suave */
 html {
     scroll-behavior: smooth;
 }
@@ -27,22 +24,23 @@ body {
     position: relative;
 }
 
-/* Customização da Scrollbar */
 ::-webkit-scrollbar {
     width: 10px;
 }
+
 ::-webkit-scrollbar-track {
     background: #0d0d0d;
 }
+
 ::-webkit-scrollbar-thumb {
     background: #ffffff;
     border: 2px solid #0d0d0d;
 }
+
 ::-webkit-scrollbar-thumb:hover {
     background: #aaaaaa;
 }
 
-/* Camada Opositora com Textura Animada do Fundo */
 .overlay-animated {
     position: fixed;
     inset: 0;
@@ -60,7 +58,6 @@ body {
     to { background-position: 300px 300px; }
 }
 
-/* Papel de parede estático atrás de tudo */
 .fundo-estatico {
     position: fixed;
     inset: 0;
@@ -69,11 +66,9 @@ body {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    opacity: 1.0;
     z-index: 0;
 }
 
-/* Tela de Carregamento (Loader) */
 #loader {
     position: fixed;
     inset: 0;
@@ -83,7 +78,16 @@ body {
     justify-content: center;
     align-items: center;
     transition: opacity 0.5s ease, visibility 0.5s;
+    animation: loaderSaida 0.5s ease 2.5s forwards;
 }
+
+@keyframes loaderSaida {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
 .loader-spinner {
     width: 50px;
     height: 50px;
@@ -92,12 +96,12 @@ body {
     border-radius: 50%;
     animation: spin 1s linear infinite;
 }
+
 @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
 
-/* ================= SEÇÃO HOME (CONTEÚDO LIVRE) ================= */
 .main-container {
     position: relative;
     width: 100%;
@@ -113,7 +117,6 @@ body {
     padding: 40px 20px;
 }
 
-/* Animação Inicial de Entrada */
 .fade-in-up {
     animation: fadeInUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
 }
@@ -129,21 +132,20 @@ body {
     }
 }
 
-/* Logo Superior */
 .game-header {
     text-align: center;
     width: 100%;
 }
+
 .game-logo {
     max-width: 370px;
     height: auto;
     image-rendering: pixelated;
-    display: block;        /* Transforma a imagem em bloco */
-    margin-left: auto;     /* Empurra o espaço da esquerda */
-    margin-right: auto;    /* Empurra o espaço da direita e centraliza */
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-/* CONTAINER TOTALMENTE REMOVIDO: Elementos soltos e centralizados na página */
 .banner-wrapper {
     width: 50%;
     max-width: 520px;
@@ -152,6 +154,7 @@ body {
     overflow: hidden;
     display: flex;
 }
+
 .main-banner {
     width: 100%;
     height: auto;
@@ -169,68 +172,33 @@ body {
     max-width: 720px;
     font-size: 0.95rem;
     line-height: 1.6;
-    text-align: center; /* CORRIGIDO: O texto fica todo centralizado como um bloco de poema */
+    text-align: center;
     color: #dedede;
     letter-spacing: 0.5px;
-    margin-bottom: 0px;
-      /* CORRIGIDO: Cria um efeito de brilho/neon branco ao redor de todos os textos */
-    text-shadow: 0px 0px 8px #7b7b7b; 
+    text-shadow: 0px 0px 8px #7b7b7b;
 }
 
-/* Menu de Navegação Inferior */
-.navigation-menu {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    width: 100%;
-    margin-top: 10px;
-}
-
-.nav-arrow {
-    font-size: 1.8rem;
+.btn {
+    text-decoration: none;
     color: #ffffff;
-    user-select: none;
-}
-
-/* Sistema de Botões */
-.buttons {
+    background: #000000;
+    border: 2px solid #ffffff;
+    width: 145px;
+    height: 46px;
     display: flex;
-    gap: 15px;
     justify-content: center;
+    align-items: center;
+    padding: 0;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    font-family: 'VCR OSD Mono', monospace;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .2s;
 }
 
-.btn{
-
-    text-decoration:none;
-
-    color:#fff;
-
-    border:2px solid #fff;
-
-    width:145px;
-    height:46px;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    padding:0;
-
-    letter-spacing:2px;
-
-    font-size:1rem;
-
-    white-space:nowrap;
-
-    transition:.2s;
-
-    font-family:'VCR OSD Mono', monospace;
-
-}
-
-/* Efeito ativado APENAS no Hover ou via JS */
 .btn:hover {
+    background: #222222;
     transform: translateY(-3px) scale(1.08);
     filter: brightness(1.3);
     box-shadow: 0 0 10px #ffffff, 0 0 20px #aaaaaa;
@@ -241,13 +209,12 @@ body {
     box-shadow: 0 0 5px #ffffff inset;
 }
 
-.btn.active-section {
-    transform: translateY(-3px) scale(1.08);
-    filter: brightness(1.3);
-    box-shadow: 0 0 10px #ffffff, 0 0 20px #aaaaaa;
+.btn-wide {
+    width: auto;
+    min-width: 280px;
+    padding: 0 28px;
 }
 
-/* Decorações Fixas Adicionais */
 .top-left-icon {
     position: fixed;
     top: 25px;
@@ -256,12 +223,12 @@ body {
     width: 32px;
     opacity: 0.8;
 }
+
 .top-left-icon img {
     width: 100%;
     image-rendering: pixelated;
 }
 
-/* Widget Flutuante do Discord */
 .discord-widget {
     position: fixed;
     left: 20px;
@@ -280,20 +247,6 @@ body {
     image-rendering: pixelated;
 }
 
-.widget-balloon {
-    background: #ffffff;
-    color: #000000;
-    padding: 8px 12px;
-    border-radius: 12px;
-    font-size: 0.65rem;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    position: relative;
-    box-shadow: 3px 3px 0px #000000;
-}
-
-/* Siffrin Miúdo */
 .sifrin-miudo {
     position: fixed;
     right: 18px;
@@ -310,7 +263,6 @@ body {
     100% { transform: translateY(0); filter: brightness(1); }
 }
 
-/* ================= SEÇÃO NOVIDADES (EMBAIXO CORRIGIDO) ================= */
 .novidades-container {
     position: relative;
     width: 100%;
@@ -322,11 +274,7 @@ body {
     align-items: center;
     justify-content: flex-start;
     margin: 0 auto;
-    padding: 0px 0px 0px 0px;
-    
-    /* CORRIGIDO: Cria um efeito de brilho/neon branco ao redor de todos os textos */
-    text-shadow: 0px 0px 8px #7b7b7b; 
-    
+    text-shadow: 0px 0px 8px #7b7b7b;
 }
 
 .section-title {
@@ -337,19 +285,18 @@ body {
     text-align: center;
 }
 
-/* Card reestruturado: Alinhamento vertical (Imagem em cima, Texto embaixo) */
 .devlog-card {
     display: flex;
-    flex-direction: column; /* Força a ir para baixo */
+    flex-direction: column;
     align-items: flex-start;
     gap: 20px;
-    max-width: 520px; /* Alinha com a largura padrão do banner da Home */
+    max-width: 520px;
     width: 100%;
 }
 
 .devlog-thumb {
     position: relative;
-    width: 100%; /* Ocupa a largura total do bloco */
+    width: 100%;
     border: 3px solid #ffffff;
     border-radius: 24px;
     overflow: hidden;
@@ -373,7 +320,6 @@ body {
     z-index: 2;
 }
 
-/* Informações do Devlog (Embaixo da imagem) */
 .devlog-info {
     width: 100%;
     font-size: 1.1rem;
@@ -408,7 +354,6 @@ body {
     letter-spacing: 1px;
 }
 
-/* Rodapé de Redes Sociais */
 .social-footer {
     display: flex;
     gap: 25px;
@@ -435,168 +380,288 @@ body {
     filter: brightness(1.4);
 }
 
-/* ================= RESPONSIVIDADE ================= */
+.site-note {
+    max-width: 560px;
+    margin-top: 30px;
+    padding: 0 10px;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    text-align: center;
+    color: #aaaaaa;
+}
+
+.site-note a {
+    color: #ffffff;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin: 30px 0 35px;
+}
+
+#button-slot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 640px;
+    max-width: calc(100% - 96px);
+    min-width: 0;
+    min-height: 60px;
+    overflow: hidden;
+}
+
+.nav-arrow {
+    font-family: "VCR OSD Mono", monospace;
+    font-size: 38px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    padding-top: 6px;
+    user-select: none;
+    text-shadow:
+        -1px -1px 0 #000000,
+         1px -1px 0 #000000,
+        -1px  1px 0 #000000,
+         1px  1px 0 #000000;
+    transition: transform .15s ease;
+}
+
+.nav-arrow:hover {
+    transform: scale(1.15);
+}
+
+.slide-out-left {
+    animation: slideOutLeft .25s forwards;
+}
+
+.slide-in-right {
+    animation: slideInRight .25s forwards;
+}
+
+.slide-out-right {
+    animation: slideOutRight .25s forwards;
+}
+
+.slide-in-left {
+    animation: slideInLeft .25s forwards;
+}
+
+@keyframes slideOutLeft {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(-40px); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(40px); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.no-glow {
+    text-shadow: none !important;
+}
+
+.back-footer {
+    margin-top: 40px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.panel {
+    width: 100%;
+    max-width: 640px;
+    border: 3px solid #ffffff;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    text-align: center;
+}
+
+.panel + .panel {
+    margin-top: 10px;
+}
+
+.panel-title {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.panel-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    color: #cccccc;
+}
+
+.panel-text a {
+    color: #ffffff;
+}
+
+.steps {
+    list-style: none;
+    counter-reset: passo;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    text-align: left;
+}
+
+.steps li {
+    counter-increment: passo;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    color: #dedede;
+}
+
+.steps li::before {
+    content: counter(passo);
+    flex: 0 0 32px;
+    height: 32px;
+    border: 2px solid #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}
+
+.faq-list {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.faq-item {
+    border: 3px solid #ffffff;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    user-select: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    float: right;
+    margin-left: 12px;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    padding: 0 20px 20px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    letter-spacing: 0.5px;
+    color: #cccccc;
+}
+
+.license-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 20px;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    color: #dedede;
+}
+
+.license-heading {
+    width: 100%;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-align: left;
+}
+
 @media (max-width: 768px) {
-    .main-container, .novidades-container {
+    .main-container,
+    .novidades-container {
         padding: 40px 15px;
     }
+
+    .section-title {
+        font-size: 1.8rem;
+        letter-spacing: 3px;
+    }
+
     .game-description {
         font-size: 0.85rem;
         text-align: left;
     }
-    .buttons {
-        flex-direction: column;
-        gap: 10px;
-        width: 100%;
-    }
+
     .btn {
         width: 100%;
         text-align: center;
     }
+
+    .btn-wide {
+        min-width: 0;
+    }
+
     .discord-widget {
         bottom: 20px;
         left: 15px;
         transform: none;
     }
-    .widget-balloon {
-        display: none; 
-    }
+
     .sifrin-miudo {
         width: 65px;
         right: 10px;
         bottom: 10px;
     }
+
     .devlog-thumb {
         border-radius: 16px;
     }
-}
-/* MENU COM SETAS */
-.nav-container{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    margin:30px 0 35px;
-}
-#button-slot{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:15px;
 
-    width:640px;
-    min-height:60px;
-
-    overflow:hidden;
-}
-
-/* SETAS */
-.nav-arrow{
-    font-family:"VCR OSD Mono", monospace;
-    font-size:38px;
-    cursor:pointer;
-    background:transparent;
-    border:none;
-    color:#fff;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    width:40px;
-    padding-top:6px;
-
-    text-shadow:
-        -1px -1px 0 #000,
-         1px -1px 0 #000,
-        -1px  1px 0 #000,
-         1px  1px 0 #000;
-
-    transition:transform .15s ease;
-}
-
-.nav-arrow:hover{
-    transform:scale(1.15);
-}
-
-/* ANIMAÇÕES */
-.slide-out-left{
-    animation:slideOutLeft .25s forwards;
-}
-
-.slide-in-right{
-    animation:slideInRight .25s forwards;
-}
-
-.slide-out-right{
-    animation:slideOutRight .25s forwards;
-}
-
-.slide-in-left{
-    animation:slideInLeft .25s forwards;
-}
-
-@keyframes slideOutLeft{
-    from{
-        opacity:1;
-        transform:translateX(0);
+    .panel {
+        padding: 22px 16px;
     }
-    to{
-        opacity:0;
-        transform:translateX(-40px);
-    }
-}
-
-@keyframes slideInRight{
-    from{
-        opacity:0;
-        transform:translateX(40px);
-    }
-    to{
-        opacity:1;
-        transform:translateX(0);
-    }
-}
-
-@keyframes slideOutRight{
-    from{
-        opacity:1;
-        transform:translateX(0);
-    }
-    to{
-        opacity:0;
-        transform:translateX(40px);
-    }
-}
-
-@keyframes slideInLeft{
-    from{
-        opacity:0;
-        transform:translateX(-40px);
-    }
-    to{
-        opacity:1;
-        transform:translateX(0);
-    }
-}
-.btn{
-
-background:#000;
-color:#fff;
-border:2px solid #fff;
-
-padding:10px 25px;
-
-cursor:pointer;
-
-font-size:16px;
-
-transition:.2s;
-
-}
-
-.btn:hover{
-
-background:#222;
-
 }

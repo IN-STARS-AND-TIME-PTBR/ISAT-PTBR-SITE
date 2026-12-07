@@ -1,66 +1,30 @@
+const loader = document.getElementById("loader");
+
+if (loader) {
+    setTimeout(() => {
+        loader.style.opacity = "0";
+        loader.style.visibility = "hidden";
+    }, 1000);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ==========================
-    // LOADER
-    // ==========================
-
-    const loader = document.getElementById("loader");
-
-    if (loader) {
-        setTimeout(() => {
-            loader.style.opacity = "0";
-            loader.style.visibility = "hidden";
-        }, 1000);
-    }
-
-    // ==========================
-    // MÚSICA
-    // ==========================
-
-    const bgMusic = document.getElementById("bg-music");
-
-    if (bgMusic) {
-
-        bgMusic.volume = 0.35;
-
-        const startAudio = () => {
-
-            bgMusic.play().then(() => {
-
-                document.removeEventListener("click", startAudio);
-                document.removeEventListener("keydown", startAudio);
-                document.removeEventListener("touchstart", startAudio);
-
-            }).catch(() => {
-                console.log("Aguardando interação do usuário...");
-            });
-
-        };
-
-        document.addEventListener("click", startAudio);
-        document.addEventListener("keydown", startAudio);
-        document.addEventListener("touchstart", startAudio);
-    }
-
-    // ==========================
-    // MENU PRINCIPAL
-    // ==========================
-
     const paginas = [
-
         [
+            { texto: "DOWNLOAD", href: "download.html" },
             { texto: "SOBRE", href: "sobre.html" },
-            { texto: "MEMBROS", href: "membros.html" },
-            { texto: "FAN ARTS", href: "fanarts.html" },
-            { texto: "PARCERIAS", href: "parcerias.html" } 
+            { texto: "MEMBROS", href: "membros.html" }
         ],
-
         [
-            { texto: "PLANILHA", href: "https://discord.gg/seu-link", target: "_blank" },
-            { texto: "WISHLIST", href: "https://github.com/seu-link", target: "_blank" },
-            { texto: "WEB COMIC", href: "comic.html" } 
+            { texto: "FAN ARTS", href: "fanarts.html" },
+            { texto: "WEB COMIC", href: "comic.html" },
+            { texto: "PARCERIAS", href: "parcerias.html" }
+        ],
+        [
+            { texto: "PERGUNTAS", href: "perguntas.html" },
+            { texto: "BUGS", href: "bugs.html" },
+            { texto: "LICENÇA", href: "licenca.html" }
         ]
-
     ];
 
     let paginaAtual = 0;
@@ -72,11 +36,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!buttonSlot || !prevBtn || !nextBtn) return;
 
     function renderizarPagina() {
-
         buttonSlot.innerHTML = "";
 
         paginas[paginaAtual].forEach(botao => {
-
             const a = document.createElement("a");
 
             a.className = "btn";
@@ -85,16 +47,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (botao.target) {
                 a.target = botao.target;
+                a.rel = "noopener";
             }
 
             buttonSlot.appendChild(a);
-
         });
-
     }
 
     function trocarPagina(novaPagina, direcao) {
-
         buttonSlot.classList.remove(
             "slide-out-left",
             "slide-out-right",
@@ -103,46 +63,30 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         buttonSlot.classList.add(
-            direcao === "direita"
-                ? "slide-out-left"
-                : "slide-out-right"
+            direcao === "direita" ? "slide-out-left" : "slide-out-right"
         );
 
         setTimeout(() => {
-
             paginaAtual = novaPagina;
-
             renderizarPagina();
 
-            buttonSlot.classList.remove(
-                "slide-out-left",
-                "slide-out-right"
-            );
-
+            buttonSlot.classList.remove("slide-out-left", "slide-out-right");
             buttonSlot.classList.add(
-                direcao === "direita"
-                    ? "slide-in-right"
-                    : "slide-in-left"
+                direcao === "direita" ? "slide-in-right" : "slide-in-left"
             );
-
         }, 250);
-
     }
 
     prevBtn.addEventListener("click", () => {
-
         if (paginaAtual > 0) {
             trocarPagina(paginaAtual - 1, "esquerda");
         }
-
     });
 
     nextBtn.addEventListener("click", () => {
-
         if (paginaAtual < paginas.length - 1) {
             trocarPagina(paginaAtual + 1, "direita");
         }
-
     });
 
     renderizarPagina();
