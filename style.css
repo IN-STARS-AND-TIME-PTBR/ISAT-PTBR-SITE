@@ -209,6 +209,12 @@ body {
     box-shadow: 0 0 5px #ffffff inset;
 }
 
+.btn-compact {
+    font-size: 0.74rem;
+    letter-spacing: 1px;
+    padding: 0 6px;
+}
+
 .btn-wide {
     width: auto;
     min-width: 280px;

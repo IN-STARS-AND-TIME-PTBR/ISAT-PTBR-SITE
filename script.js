@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const paginas = [
         [
-            { texto: "DOWNLOAD", href: "download.html" },
+            { texto: "DEMO DA TRADUÇÃO", href: "download.html" },
             { texto: "SOBRE", href: "sobre.html" },
             { texto: "MEMBROS", href: "membros.html" }
         ],
@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
         paginas[paginaAtual].forEach(botao => {
             const a = document.createElement("a");
 
-            a.className = "btn";
+            a.className = botao.texto.length > 10 ? "btn btn-compact" : "btn";
             a.href = botao.href;
             a.textContent = botao.texto;
 
